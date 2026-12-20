@@ -248,6 +248,11 @@ footer img{width:150px;height:auto}
         <p class="error" id="name-error"></p>
       </div>
       <div>
+        <label for="phone">전화번호</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="010-1234-5678" required aria-describedby="phone-error">
+        <p class="error" id="phone-error"></p>
+      </div>
+      <div>
         <label for="email">이메일</label>
         <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required aria-describedby="email-error">
         <p class="error" id="email-error"></p>
@@ -270,13 +275,15 @@ footer img{width:150px;height:auto}
 </footer>
 
 <script>
-// 신청을 받을 서버 주소를 넣으면 이름과 이메일이 JSON으로 전송됩니다.
+// 신청을 받을 서버 주소를 넣으면 이름, 전화번호, 이메일이 JSON으로 전송됩니다.
 // 비어 있으면 미리보기 모드로, 신청 내용이 어디에도 저장되지 않습니다.
 const FORM_ENDPOINT = '';
 
 const form = document.getElementById('reserve-form');
 const fields = {
   name: el => el.value.trim() ? '' : '이름을 입력해 주세요.',
+  phone: el => !el.value.trim() ? '전화번호를 입력해 주세요.'
+    : /^01[016789]\d{7,8}$/.test(el.value.replace(/[\s-]/g, '')) ? '' : '휴대폰 번호를 010-1234-5678 형식으로 입력해 주세요.',
   email: el => !el.value.trim() ? '이메일을 입력해 주세요.'
     : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()) ? '' : '이메일 주소를 name@example.com 형식으로 입력해 주세요.'
 };
@@ -296,13 +303,14 @@ form.addEventListener('submit', async e => {
   const bad = Object.keys(fields).filter(key => !check(key));
   if (bad.length) { form.elements[bad[0]].focus(); return; }
   const name = form.elements.name.value.trim(), email = form.elements.email.value.trim();
+  const phone = form.elements.phone.value.replace(/[\s-]/g, '');
   const button = form.querySelector('button'), formError = document.getElementById('form-error');
   formError.textContent = '';
   if (FORM_ENDPOINT) {
     button.disabled = true;
     try {
       const res = await fetch(FORM_ENDPOINT, {
-        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({name, email})
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({name, phone, email})
       });
       if (!res.ok) throw new Error(res.status);
     } catch {
