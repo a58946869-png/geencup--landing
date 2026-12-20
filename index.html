@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그린컵 민트 텀블러 사전예약</title>
+<meta name="description" content="하루의 끝까지 곁에 두고 싶은, 조용한 민트. 그린컵 스테인리스 텀블러 350ml 사전예약.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --beige:#E9DFD0;   /* 기본 배경 */
+  --cream:#F5F0E7;   /* 보조 배경 */
+  --mint:#BFD3C7;    /* 강조 블록 */
+  --text:#5B4A3A;    /* 본문 */
+  --title:#3F3328;   /* 제목 */
+  --green:#4A6554;   /* 버튼·포인트 */
+  --green-dark:#3B5244;
+  --bar:#93AB9D;     /* 강조하지 않는 막대 */
+  --edge:clamp(20px,6vw,96px);
+  --gap:clamp(72px,10vw,136px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--beige);color:var(--text);font:400 17px/1.75 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,ul,figure,blockquote{margin:0;padding:0}
+ul{list-style:none}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{color:var(--title);font-weight:300;letter-spacing:-.03em;line-height:1.35;text-wrap:balance}
+h2{font-size:clamp(29px,3.5vw,48px)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;border:0;border-radius:6px;background:var(--green);color:var(--cream);font-family:inherit;font-size:17px;font-weight:500;line-height:1.4;text-decoration:none;cursor:pointer}
+.button:hover{background:var(--green-dark)}
+.text-link{display:inline-flex;align-items:center;min-height:44px;color:var(--title);font-weight:500;text-underline-offset:6px;text-decoration-thickness:1px}
+
+/* 상단 배너 */
+.topbar{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 var(--edge);background:var(--cream)}
+.topbar img{width:168px;height:auto}
+.hero{position:relative}
+.hero-photo{width:100%;height:min(56.28vw,calc(100svh - 68px));min-height:min(56.28vw,480px);object-fit:cover;object-position:50% 75%}
+.hero-copy{position:absolute;left:47%;right:var(--edge);top:0;height:81%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero h1{font-size:clamp(33px,4.5vw,72px);line-height:1.3}
+.hero h1 span{display:block}
+.hero-sub{margin-top:clamp(12px,1.8vw,28px);max-width:26em;font-size:clamp(15px,1.3vw,19px);color:var(--title)}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;margin-top:clamp(14px,2.2vw,36px)}
+
+/* 제품 소개 */
+.product-intro{padding:var(--gap) var(--edge) clamp(48px,6vw,80px)}
+.product-intro p{margin-top:18px;max-width:38em}
+.feature{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);align-items:center;background:var(--cream)}
+.feature:nth-child(odd){background:var(--beige)}
+.feature img{width:100%;height:auto;aspect-ratio:5/4}
+.feature-copy{padding:32px clamp(28px,6vw,104px)}
+.feature:nth-child(odd) img{order:2}
+.feature:nth-child(odd){grid-template-columns:minmax(0,44fr) minmax(0,56fr)}
+.feature:nth-child(odd) .feature-copy{padding-left:var(--edge)}
+.feature h3{font-size:clamp(24px,2.6vw,36px)}
+.feature p{margin-top:16px;max-width:27em}
+
+/* 데이터로 보는 이유 */
+.data{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px clamp(40px,7vw,112px);padding:var(--gap) var(--edge);background:var(--cream)}
+.data-copy p{margin-top:20px;max-width:28em}
+.bars{display:grid;gap:17px}
+.bars li{display:grid;grid-template-columns:8.6em minmax(0,1fr);align-items:center;gap:16px;font-size:16px;line-height:1.4}
+.track{display:flex;align-items:center;gap:12px}
+.bar{flex:none;width:calc((100% - 104px) * var(--v) / 28);height:22px;border-radius:0 4px 4px 0;background:var(--bar)}
+.value{white-space:nowrap;font-variant-numeric:tabular-nums}
+.value b{color:var(--title);font-weight:500}
+.bars .top{color:var(--title);font-weight:600}
+.top .bar{height:40px;background:var(--green)}
+.top .value b{font-size:26px;font-weight:500;letter-spacing:-.02em}
+.top .value{font-weight:400}
+.source{margin-top:30px;font-size:14px;line-height:1.7}
+
+/* 고객 후기 */
+.reviews{padding:var(--gap) var(--edge)}
+.reviews-head p{margin-top:14px}
+.review-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(40px,7vw,112px);margin-top:clamp(36px,5vw,64px)}
+.stars{font-size:18px;letter-spacing:3px;line-height:1;color:var(--green)}
+.stars i{font-style:normal;opacity:.28}
+.review blockquote{margin-top:12px;color:var(--title);font-size:clamp(19px,1.7vw,23px);line-height:1.6;text-wrap:pretty}
+.review figcaption{margin-top:10px;font-size:15px}
+.review-list .review+.review{margin-top:34px;padding-top:34px;border-top:1px solid #cdbfab}
+.review-color{align-self:start;padding:clamp(28px,3.4vw,48px);border-radius:6px;background:var(--mint)}
+.review-color blockquote{font-size:clamp(23px,2.3vw,32px);font-weight:300;line-height:1.5;letter-spacing:-.02em}
+.reply{margin-top:28px;padding-top:24px;border-top:1px solid #9db5a8;color:var(--title)}
+.reply b{display:block;font-weight:600}
+
+/* 사전예약 */
+.reserve{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(40px,7vw,112px);align-items:start;padding:var(--gap) var(--edge);background:var(--mint);color:var(--title)}
+.reserve-copy p{margin-top:18px;max-width:28em}
+form{display:grid;gap:22px;max-width:560px}
+label{display:block;margin-bottom:8px;font-weight:500}
+input{width:100%;height:56px;padding:0 16px;border:1px solid #71897b;border-radius:6px;background:var(--cream);color:var(--title);font:inherit}
+input[aria-invalid=true]{border:2px solid #7d3f2c}
+.error{margin-top:6px;font-size:15px;color:#6b3222}
+.error:empty{display:none}
+.done h3{font-size:28px}
+.done p{margin-top:12px}
+[hidden]{display:none!important}
+
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 48px;padding:44px var(--edge);background:var(--cream);font-size:15px}
+footer img{width:150px;height:auto}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .topbar{height:58px}
+  .topbar img{width:138px}
+  .hero-photo{height:172vw;max-height:none;min-height:0;object-position:28% 50%}
+  .hero-copy{position:static;height:auto;display:block;padding:26px var(--edge) 34px;background:var(--cream)}
+  .hero h1{position:absolute;top:7vw;left:0;right:0;padding:0 var(--edge);font-size:min(8.2vw,48px);line-height:1.32}
+  .hero-sub{margin-top:0;font-size:16px}
+  .hero-actions{margin-top:20px}
+  .feature,.feature:nth-child(odd){display:block}
+  .feature-copy,.feature:nth-child(odd) .feature-copy{padding:28px var(--edge) 52px}
+  .data,.review-grid,.reserve{grid-template-columns:minmax(0,1fr)}
+  .bars li{grid-template-columns:1fr;gap:5px}
+  form .button{width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <img src="images/logo.png" width="1119" height="147" alt="GREEN CUP">
+  <a class="text-link" href="#reserve">사전예약</a>
+</header>
+
+<main>
+<section class="hero">
+  <img class="hero-photo" src="images/hero-banner.png" width="1672" height="941" alt="아침 햇살이 드는 창가의 나무 테이블에 놓인 민트색 텀블러와 유리병에 꽂은 초록 가지">
+  <div class="hero-copy">
+    <h1><span>하루의 끝까지</span> <span>곁에 두고 싶은,</span> <span>조용한 민트.</span></h1>
+    <p class="hero-sub">그린컵 스테인리스 텀블러 350ml. 튀지 않는 차분한 색으로 담았습니다.</p>
+    <div class="hero-actions">
+      <a class="button" href="#reserve">사전예약 신청하기</a>
+      <a class="text-link" href="#reviews">고객 후기 보기</a>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="product-title">
+  <div class="product-intro">
+    <h2 id="product-title">매일 쓰는 물건이라, 색부터 낮췄습니다</h2>
+    <p>사무실 책상 위에 아침부터 저녁까지 놓여 있을 텀블러입니다. 오래 봐도 부담스럽지 않은 민트를 골랐습니다.</p>
+  </div>
+  <div>
+    <article class="feature">
+      <img src="images/eco-material.png" width="1200" height="960" alt="창가에 화분, 천 가방과 함께 놓인 민트색 텀블러">
+      <div class="feature-copy">
+        <h3>톤을 낮춘 민트</h3>
+        <p>기존 원색 텀블러는 색이 튀어서 부담된다는 이야기를 들었습니다. 그래서 이번에는 나무 책상에도, 회의실에도 조용히 어울리는 민트로 만들었습니다.</p>
+      </div>
+    </article>
+    <article class="feature">
+      <img src="images/insulation.png" width="1200" height="960" alt="뚜껑을 연 민트색 텀블러에서 김이 오르는 모습">
+      <div class="feature-copy">
+        <h3>따뜻하게도, 시원하게도</h3>
+        <p>아침의 따뜻한 커피도, 오후의 시원한 음료도 담는 스테인리스 텀블러입니다. 보온·보냉은 그린컵 시리즈 후기에서 가장 많이 칭찬받은 점입니다.</p>
+      </div>
+    </article>
+    <article class="feature">
+      <img src="images/cleaning.png" width="1200" height="960" alt="거품 묻은 세척솔로 민트색 텀블러 안쪽을 닦는 모습">
+      <div class="feature-copy">
+        <h3>매일 씻기 편하게</h3>
+        <p>뚜껑을 열고 솔로 안쪽까지 닦을 수 있습니다. 매일 쓰는 텀블러인 만큼, 씻는 일도 간단해야 하니까요.</p>
+      </div>
+    </article>
+    <article class="feature">
+      <img src="images/purchase-guide.png" width="1200" height="960" alt="종이 상자와 천 끈 옆에 놓인 민트색 텀블러">
+      <div class="feature-copy">
+        <h3>오래 쓰는 것부터</h3>
+        <p>질리지 않는 색의 텀블러를 오래 쓰는 것. 저희가 생각하는 친환경은 거기서 시작합니다. 소재와 포장 정보는 확인을 마친 내용만 안내하겠습니다.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="data" aria-labelledby="data-title">
+  <div class="data-copy">
+    <h2 id="data-title">가장 많은 환불 이유는 색이었습니다</h2>
+    <p>그린컵 환불 50건 가운데 14건은 색이 너무 화려하거나 튀어서 부담스럽다는 이유였습니다. 14건 모두 비비드 오렌지와 네온 옐로우에서 나왔습니다.</p>
+    <p>조용한 민트는 이 숫자에서 출발했습니다.</p>
+  </div>
+  <div>
+    <ul class="bars" aria-label="환불 사유별 비중">
+      <li class="top" style="--v:28"><span>색상 부담</span><span class="track"><span class="bar"></span><span class="value"><b>28%</b> 14건</span></span></li>
+      <li style="--v:16"><span>단순 변심</span><span class="track"><span class="bar"></span><span class="value"><b>16%</b> 8건</span></span></li>
+      <li style="--v:12"><span>세척 시 스크래치</span><span class="track"><span class="bar"></span><span class="value"><b>12%</b> 6건</span></span></li>
+      <li style="--v:10"><span>보온력 부족</span><span class="track"><span class="bar"></span><span class="value"><b>10%</b> 5건</span></span></li>
+      <li style="--v:10"><span>사이즈 불일치</span><span class="track"><span class="bar"></span><span class="value"><b>10%</b> 5건</span></span></li>
+      <li style="--v:8"><span>사진과 색상 다름</span><span class="track"><span class="bar"></span><span class="value"><b>8%</b> 4건</span></span></li>
+      <li style="--v:8"><span>뚜껑 밀폐 불량</span><span class="track"><span class="bar"></span><span class="value"><b>8%</b> 4건</span></span></li>
+      <li style="--v:8"><span>배송 중 파손</span><span class="track"><span class="bar"></span><span class="value"><b>8%</b> 4건</span></span></li>
+    </ul>
+    <p class="source">2026년 1~5월 그린컵 기존 제품 환불 50건 기준. 색상 부담은 ‘색이 너무 화려하다’ 8건과 ‘너무 튀어서 민망하다’ 6건을, 사이즈 불일치는 ‘생각보다 큼’ 3건과 ‘생각보다 작음’ 2건을 합한 값입니다.</p>
+  </div>
+</section>
+
+<section class="reviews" id="reviews" aria-labelledby="reviews-title">
+  <div class="reviews-head">
+    <h2 id="reviews-title">그린컵 시리즈 고객 후기</h2>
+    <p>민트 텀블러 출시 전, 기존 그린컵 제품을 쓴 분들이 남긴 후기입니다.</p>
+  </div>
+  <div class="review-grid">
+    <div class="review-color">
+      <figure class="review">
+        <div class="stars" role="img" aria-label="별점 5점 만점에 2점">★★<i>★★★</i></div>
+        <blockquote>“색이 생각보다 너무 튀어서 회의 들어갈 때 민망해요.”</blockquote>
+        <figcaption>네이버쇼핑, 네온 옐로우 350ml</figcaption>
+      </figure>
+      <p class="reply"><b>그린컵의 답변</b>이 의견을 듣고, 새 텀블러는 톤을 낮춘 민트로 정했습니다.</p>
+    </div>
+    <div class="review-list">
+      <figure class="review">
+        <div class="stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★</div>
+        <blockquote>“아침에 담은 커피가 저녁까지 따뜻해요. 보온력 정말 만족스러워요.”</blockquote>
+        <figcaption>인스타그램, 파스텔 핑크 350ml</figcaption>
+      </figure>
+      <figure class="review">
+        <div class="stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★</div>
+        <blockquote>“분리가 잘 돼서 구석구석 씻기 편합니다.”</blockquote>
+        <figcaption>자사몰, 파스텔 핑크 350ml</figcaption>
+      </figure>
+      <figure class="review">
+        <div class="stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★</div>
+        <blockquote>“심플한 디자인이라 사무실에서 쓰기 부담 없어요.”</blockquote>
+        <figcaption>커뮤니티, 네온 옐로우 350ml</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="reserve" id="reserve" aria-labelledby="reserve-title">
+  <div class="reserve-copy">
+    <h2 id="reserve-title">조용한 민트를 먼저 만나보세요</h2>
+    <p>그린컵 민트 텀블러 350ml 사전예약을 받습니다. 가격과 혜택, 출고 일정은 확정된 뒤 안내합니다.</p>
+  </div>
+  <div>
+    <form id="reserve-form" novalidate>
+      <div>
+        <label for="name">이름</label>
+        <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+        <p class="error" id="name-error"></p>
+      </div>
+      <div>
+        <label for="email">이메일</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required aria-describedby="email-error">
+        <p class="error" id="email-error"></p>
+      </div>
+      <button class="button" type="submit">사전예약 신청하기</button>
+      <p class="error" id="form-error" role="alert"></p>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden>
+      <h3>사전예약을 신청했습니다</h3>
+      <p id="done-text"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="images/logo.png" width="1119" height="147" alt="GREEN CUP">
+  <p>그린컵 민트 스테인리스 텀블러 350ml</p>
+  <p>© 2026 GREEN CUP</p>
+</footer>
+
+<script>
+// 신청을 받을 서버 주소를 넣으면 이름과 이메일이 JSON으로 전송됩니다.
+// 비어 있으면 미리보기 모드로, 신청 내용이 어디에도 저장되지 않습니다.
+const FORM_ENDPOINT = '';
+
+const form = document.getElementById('reserve-form');
+const fields = {
+  name: el => el.value.trim() ? '' : '이름을 입력해 주세요.',
+  email: el => !el.value.trim() ? '이메일을 입력해 주세요.'
+    : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()) ? '' : '이메일 주소를 name@example.com 형식으로 입력해 주세요.'
+};
+function check(key) {
+  const el = form.elements[key], message = fields[key](el);
+  document.getElementById(key + '-error').textContent = message;
+  el.setAttribute('aria-invalid', String(Boolean(message)));
+  return !message;
+}
+for (const key in fields) {
+  form.elements[key].addEventListener('input', e => {
+    if (e.target.getAttribute('aria-invalid') === 'true') check(key);
+  });
+}
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const bad = Object.keys(fields).filter(key => !check(key));
+  if (bad.length) { form.elements[bad[0]].focus(); return; }
+  const name = form.elements.name.value.trim(), email = form.elements.email.value.trim();
+  const button = form.querySelector('button'), formError = document.getElementById('form-error');
+  formError.textContent = '';
+  if (FORM_ENDPOINT) {
+    button.disabled = true;
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({name, email})
+      });
+      if (!res.ok) throw new Error(res.status);
+    } catch {
+      formError.textContent = '신청이 접수되지 않았습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.';
+      return;
+    } finally { button.disabled = false; }
+  }
+  document.getElementById('done-text').textContent = FORM_ENDPOINT
+    ? `${name} 님, 확정된 소식은 ${email}로 안내하겠습니다.`
+    : '접수 서버가 연결되지 않아 입력한 내용은 저장되지 않았습니다.';
+  if (!FORM_ENDPOINT) document.querySelector('#done h3').textContent = '신청 완료 화면 미리보기';
+  form.hidden = true;
+  const done = document.getElementById('done');
+  done.hidden = false;
+  done.focus();
+});
+</script>
+</body>
+</html>
